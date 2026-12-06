@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Strike</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fit">
+<div id="stage" tabindex="0">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="hud-left ingame">
+      <div class="panel">
+        <div class="row"><span class="lbl">HULL</span><span class="val" id="hpText">100</span></div>
+        <div class="bar"><i id="hpFill"></i></div>
+        <div class="pills"><span class="pill sh" id="shPill" hidden>SHIELD <b id="shT"></b></span><span class="pill wp" id="wpPill" hidden>TRIPLE SHOT <b id="wpT"></b></span></div>
+      </div>
+      <div class="panel" id="target" hidden>
+        <div class="row"><span class="lbl" id="tName">TARGET</span><span class="val" id="tHp"></span></div>
+        <div class="bar sm"><i id="tFill"></i></div>
+      </div>
+    </div>
+    <div class="panel mid ingame">
+      <div class="stat"><span class="lbl">SCORE</span><b id="score">0</b></div>
+      <div class="stat"><span class="lbl">HIGH</span><b id="hi">0</b></div>
+      <div class="stat"><span class="lbl">WAVE</span><b id="wave">1</b></div>
+    </div>
+    <div class="hud-right">
+      <div class="line ingame"><button class="btn" id="btnPause" type="button">Pause</button><button class="btn" id="btnRestart" type="button">Restart</button></div>
+      <div class="line"><button class="btn" id="btnSound" type="button" aria-pressed="false">Sound on</button><input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"></div>
+    </div>
+  </div>
+
+  <div id="bossBar" hidden>
+    <div class="bname">OVERLORD DREADNOUGHT</div>
+    <div class="bbar"><i id="bGhost"></i><i id="bFill"></i><em class="tick" style="left:33.3%"></em><em class="tick" style="left:66.6%"></em></div>
+    <div id="bText"></div>
+  </div>
+
+  <div id="banner"></div>
+
+  <div id="warn" hidden>
+    <div class="hz t"></div><div class="hz b"></div>
+    <div class="wtxt">⚠ WARNING! FINAL BOSS APPROACHING ⚠</div>
+    <div class="wsub">ALL SYSTEMS TO COMBAT READINESS</div>
+  </div>
+
+  <div class="screen" id="menu">
+    <div class="tag">DEFEND THE GALAXY</div>
+    <div class="title">NOVA STRIKE</div>
+    <button class="btn big" id="btnStart" type="button">Start mission</button>
+    <div class="keys"><span><kbd>WASD</kbd><kbd>ARROWS</kbd> move</span><span><kbd>SPACE</kbd> fire</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> mute</span></div>
+    <div class="db"><span class="chip">SCOUT<b>100</b></span><span class="chip">GUNSHIP<b>150</b></span><span class="chip">HEAVY CRUISER<b>250</b></span><span class="chip">PHANTOM X<b>500</b></span><span class="chip">DREADNOUGHT<b>2000</b></span></div>
+    <div class="lbl">HIGH SCORE <span class="val" id="menuHi">0</span></div>
+  </div>
+
+  <div class="screen" id="pauseScr" hidden>
+    <div class="h2" style="color:var(--cyan)">PAUSED</div>
+    <div class="btns"><button class="btn big" id="btnResume" type="button">Resume</button><button class="btn" id="btnRestart2" type="button">Restart</button><button class="btn" id="btnMenu2" type="button">Main menu</button></div>
+  </div>
+
+  <div class="screen" id="overScr" hidden>
+    <div class="h2" style="color:var(--red)">GAME OVER</div>
+    <div class="newhi" id="goNew" hidden>NEW HIGH SCORE</div>
+    <div class="res"><span>FINAL SCORE</span><span id="goScore">0</span><span>HIGH SCORE</span><span id="goHi">0</span><span>WAVE REACHED</span><span id="goWave">1</span></div>
+    <div class="btns"><button class="btn big" id="btnRetry" type="button">Try again</button><button class="btn" id="btnMenu3" type="button">Main menu</button></div>
+  </div>
+
+  <div class="screen" id="winScr" hidden>
+    <div class="h2" style="color:#ffe27a">VICTORY</div>
+    <div class="tag">THE GALAXY IS SAFE</div>
+    <div class="newhi" id="wnNew" hidden>NEW HIGH SCORE</div>
+    <div class="res"><span>FINAL SCORE</span><span id="wnScore">0</span><span>HIGH SCORE</span><span id="wnHi">0</span><span>HULL LEFT</span><span id="wnHp">0</span></div>
+    <div class="btns"><button class="btn big" id="btnAgain" type="button">Play again</button><button class="btn" id="btnMenu4" type="button">Main menu</button></div>
+  </div>
+</div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
